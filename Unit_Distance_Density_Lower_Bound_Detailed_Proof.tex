@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{Realizable Sizes in the Unit-Distance Construction:\\ A Density Analysis and a Lower Bound for Upper Density}
+\author{Detailed Proof and Verification Notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a size-distribution question arising from recent constructions in the planar unit-distance problem. A known theorem asserts that there are a fixed exponent $\alpha=1.014114$ and a constant $C_0>0$ such that, for arbitrarily large integers $m$, there is an $m$-point set in the plane with at least $m^\alpha/C_0$ unit distances. We prove that, for every fixed $C>C_0$, the set
+\[
+S_C=\{n\ge1:u(n)\ge n^\alpha/C\}
+\]
+has upper density at least
+\[
+\overline d(S_C)\ge 1-(C_0/C)^{1/\alpha}.
+\]
+In particular, setting $C=2^\alpha C_0$ gives $\overline d(S_C)\ge1/2$. This does not prove that the natural density exists or that the lower density is positive. It is a rigorous consequence of the known construction theorem and monotonicity, not a complete solution to the original density problem.
+\end{abstract}
+
+\section{Definitions}
+For a finite set $P\subset\mathbb R^2$, let $u(P)$ denote the number of unordered pairs of points at distance exactly $1$. For each positive integer $n$, define
+\[
+u(n)=\max_{|P|=n}u(P).
+\]
+This maximum is attained. Although the coordinates vary continuously, the possible values $u(P)$ belong to the finite set $\{0,1,\ldots,\binom n2\}$, and at least one $n$-point set exists. Thus the set of attainable integer values has a largest element, realized by some point set.
+
+Fix $\alpha=1.014114$. For each constant $C>0$ chosen in advance and thereafter held fixed, define
+\[
+S_C=\left\{n\in\mathbb Z_{>0}:u(n)\ge\frac{n^\alpha}{C}\right\}.
+\]
+The upper density is
+\[
+\overline d(S_C)=\limsup_{N\to\infty}\frac{|S_C\cap\{1,2,\ldots,N\}|}{N}.
+\]
+If the corresponding limit exists (not merely the limsup), it is the natural density. The constant $C$ must be fixed; otherwise one is not discussing a single fixed set.
+
+\section{Input theorem and counting convention}
+In \emph{An explicit lower bound for the unit distance problem} (arXiv:2605.20579), Will Sawin proves that there is a constant $C_0>0$ such that, for arbitrarily large integers $m$, a planar set of exactly $m$ points has at least $m^{1.014114}/C_0$ unit distances. Equivalently, there is a strictly increasing integer sequence $(m_j)_{j\ge1}$ tending to infinity such that
+\begin{equation}\label{eq:input}
+ u(m_j)\ge \frac{m_j^\alpha}{C_0}\qquad(j\ge1).
+\end{equation}
+If the source counts ordered pairs while we count unordered pairs, the counts differ by at most a factor of $2$; absorbing this factor into $C_0$ preserves \eqref{eq:input}.
+
+The paper is available at \url{https://arxiv.org/abs/2605.20579}. Its discussion explicitly raises the density of realizable sizes as a further question. We use its theorem as input and do not reproduce its number-theoretic construction.
+
+\section{A basic lemma: monotonicity of $u(n)$}
+\begin{lemma}\label{lem:mono}
+If $1\le m\le n$, then $u(m)\le u(n)$.
+\end{lemma}
+\begin{proof}
+Take an $m$-point set $P$ attaining $u(m)$. If the current set $Q$ is finite, one can choose a new point outside $Q$ and add it; the plane is infinite, so this can be repeated until the set has exactly $n$ points. No unit-distance pair already in $P$ is lost. Hence the resulting set $P'\supseteq P$ satisfies $u(P')\ge u(P)=u(m)$. By the definition of $u(n)$ as the maximum over all $n$-point sets, $u(n)\ge u(P')\ge u(m)$.
+\end{proof}
+
+\section{Main theorem: a lower bound for upper density}
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:input}. For every fixed constant $C>C_0$,
+\[
+\overline d(S_C)\ge 1-\left(\frac{C_0}{C}\right)^{1/\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+Fix $C>C_0$ and put
+\[
+\lambda=\left(\frac{C}{C_0}\right)^{1/\alpha}>1.
+\]
+For each $m=m_j$ satisfying \eqref{eq:input}, consider every integer $n$ with
+\[
+m\le n\le \lfloor\lambda m\rfloor.
+\]
+Since $n\le\lambda m$ and $\alpha>0$,
+\[
+\frac{n^\alpha}{C}
+\le \frac{(\lambda m)^\alpha}{C}
+=\frac{\lambda^\alpha m^\alpha}{C}
+=\frac{(C/C_0)m^\alpha}{C}
+=\frac{m^\alpha}{C_0}.
+\]
+Using the input bound and Lemma \ref{lem:mono}, we obtain
+\[
+ u(n)\ge u(m)\ge\frac{m^\alpha}{C_0}\ge\frac{n^\alpha}{C}.
+\]
+Consequently, the entire integer interval
+\begin{equation}\label{eq:block}
+ [m,\lfloor\lambda m\rfloor]\cap\mathbb Z
+\end{equation}
+is contained in $S_C$.
+
+Set $N_j=\lfloor\lambda m_j\rfloor$. The interval \eqref{eq:block} contains $N_j-m_j+1$ integers, and hence
+\[
+\frac{|S_C\cap\{1,\ldots,N_j\}|}{N_j}
+\ge \frac{N_j-m_j+1}{N_j}.
+\]
+As $m_j\to\infty$ and $N_j/m_j\to\lambda$, the right-hand side tends to
+\[
+\lim_{j\to\infty}\frac{N_j-m_j+1}{N_j}=1-\frac1\lambda.
+\]
+The upper density is the limsup over all truncation levels $N$; therefore, the limiting proportion along the subsequence $N_j$ gives
+\[
+\overline d(S_C)\ge1-\frac1\lambda
+=1-\left(\frac{C_0}{C}\right)^{1/\alpha}.
+\]
+This proves the theorem.
+\end{proof}
+
+\section{A direct corollary and interpretation}
+\begin{corollary}
+For $C_1=2^\alpha C_0$,
+\[
+\overline d(S_{C_1})\ge\frac12.
+\]
+More generally, for every $0<\delta<1$, there is a fixed constant $C$ such that $\overline d(S_C)\ge\delta$.
+\end{corollary}
+\begin{proof}
+For $C=C_1$, we have $\lambda=2$, so Theorem \ref{thm:main} gives $\overline d(S_{C_1})\ge1-1/2=1/2$.
+
+Given $0<\delta<1$, choose a fixed $C$ satisfying
+\[
+1-(C_0/C)^{1/\alpha}\ge\delta,
+\]
+for example $C\ge C_0(1-\delta)^{-\alpha}$. The theorem then yields the claim. Different values of $\delta$ may correspond to different fixed sets $S_C$; this does not assert all density bounds for the same $C$.
+\end{proof}
+
+This is an upper-density statement. It does not say that there is one fixed $C$ for which $S_C$ has natural density $1$. Rather, for the chosen fixed threshold $C$, there are infinitely many truncation levels $N_j$ at which the proportion of elements of $S_C$ in $[1,N_j]$ is asymptotically at least the stated lower bound. The proof uses only the fact that each known good scale $m_j$ propagates to a multiplicative interval of ratio approximately $\lambda$.
+
+\section{Why this does not solve the natural-density problem}
+The input theorem guarantees an unbounded sequence $m_j$, but gives no control over the relative gaps between successive terms. The main theorem covers the intervals $[m_j,\lambda m_j]$ and therefore controls proportions at certain truncation levels, yielding a bound on the limsup. There could still be very long gaps between known scales. Thus this argument does not imply
+\[
+\liminf_{N\to\infty}\frac{|S_C\cap[1,N]|}{N}>0,
+\]
+nor does it prove that the natural density exists.
+
+The rigorous conclusions of this note are:
+\begin{itemize}[leftmargin=2em]
+\item For the explicit exponent $\alpha=1.014114$, every fixed threshold $C>C_0$ gives the quantitative upper-density bound $1-(C_0/C)^{1/\alpha}$.
+\item In particular, the fixed value $C_1=2^\alpha C_0$ gives upper density at least $1/2$.
+\item The existence of a natural density, and positivity of lower density for a fixed $C$, remain unproved here.
+\end{itemize}
+This is a direct corollary of a published theorem, not a claim of a new optimal result or a complete resolution of the density question posed by Sawin.
+
+\section{Independent verification checklist}
+The proof uses exactly three ingredients:
+\begin{enumerate}[leftmargin=2em]
+\item Sawin's theorem supplies a fixed $C_0$ and arbitrarily large good scales $m_j$;
+\item $u(n)$ is nondecreasing;
+\item the integer interval $[m_j,\lfloor\lambda m_j\rfloor]$ has $\lfloor\lambda m_j\rfloor-m_j+1$ elements.
+\end{enumerate}
+The constant relation is $\lambda^\alpha=C/C_0$, not its reciprocal; hence for $n$ in the interval, $n^\alpha/C\le m_j^\alpha/C_0$. This is the key inequality determining the direction of the result. Changing ordered-pair counts to unordered-pair counts multiplies $C_0$ by at most $2$ and changes neither the exponent nor the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Sawin2026}
+W. Sawin, \emph{An explicit lower bound for the unit distance problem}, arXiv:2605.20579 (2026).\\
+\url{https://arxiv.org/abs/2605.20579}
+\bibitem{OpenAI2026}
+OpenAI, \emph{An OpenAI model has disproved a central conjecture in discrete geometry} (2026).\\
+\url{https://openai.com/index/model-disproves-discrete-geometry-conjecture/}
+\end{thebibliography}
+\end{document}

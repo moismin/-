@@ -1,0 +1,171 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{2em}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\theoremstyle{remark}
+\newtheorem*{remark}{说明}
+\title{单位距离构造的可实现规模集合：密度分析与上密度下界}
+\author{详细证明与核验说明}
+\date{2026年12月}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文考察由近期单位距离构造引出的一个规模分布问题。已知定理断言：存在固定指数 $\alpha=1.014114$ 及常数 $C_0>0$，使得对任意大的某些整数 $m$，存在 $m$ 点平面集，含至少 $m^\alpha/C_0$ 个单位距离。我们证明：对任意预先固定的 $C>C_0$，集合
+\[
+S_C=\{n\ge1:u(n)\ge n^\alpha/C\}
+\]
+具有上密度下界
+\[
+\overline d(S_C)\ge 1-(C_0/C)^{1/\alpha}.
+\]
+特别地，取 $C=2^\alpha C_0$ 得到 $\overline d(S_C)\ge1/2$。这个结论不证明自然密度存在，也不证明下密度为正；它是已知构造定理与单调性结合得到的严格推论，并非原密度问题的完整解答。
+\end{abstract}
+
+\section{问题定义}
+对有限点集 $P\subset\mathbb R^2$，记 $u(P)$ 为距离恰为 $1$ 的无序点对数。对每个正整数 $n$，定义
+\[
+u(n)=\max_{|P|=n}u(P).
+\]
+这里最大值确实存在。虽然点集的坐标可连续变化，但可能的整数值 $u(P)$ 都属于有限集合 $\{0,1,\ldots,\binom n2\}$，且至少有一个 $n$ 点集；因此这些可实现整数值中有最大者，该值按定义由某个点集实现。
+
+固定 $\alpha=1.014114$。对每一个事先选定、此后不随 $n$ 改变的常数 $C>0$，令
+\[
+S_C=\left\{n\in\mathbb Z_{>0}:u(n)\ge\frac{n^\alpha}{C}\right\}.
+\]
+集合的上自然密度（上密度）定义为
+\[
+\overline d(S_C)=\limsup_{N\to\infty}\frac{|S_C\cap\{1,2,\ldots,N\}|}{N}.
+\]
+若相应极限而非仅上极限存在，则称 $S_C$ 有自然密度。常数 $C$ 必须固定，否则所讨论的不是一个固定集合。
+
+\section{输入定理及计数约定}
+Sawin 的论文 \emph{An explicit lower bound for the unit distance problem}（arXiv:2605.20579）证明存在常数 $C_0>0$，使得对任意大的某些整数 $m$，存在恰有 $m$ 个点的平面点集，其单位距离数至少为 $m^{1.014114}/C_0$。等价地，存在一个严格递增且趋于无穷的整数序列 $(m_j)_{j\ge1}$，满足
+\begin{equation}\label{eq:input}
+ u(m_j)\ge \frac{m_j^\alpha}{C_0}\qquad(j\ge1).
+\end{equation}
+若原文按有序点对计数，而本文采用无序点对，则二者相差至多因子 $2$；将该因子并入 $C_0$ 后，式 \eqref{eq:input} 仍成立。
+
+原论文链接：\url{https://arxiv.org/abs/2605.20579}。论文在讨论部分明确提出了构造规模的密度问题；本文不重新证明其数论构造，只把其定理作为输入。
+
+\section{基本引理：$u(n)$ 单调不减}
+\begin{lemma}\label{lem:mono}
+若 $1\le m\le n$，则 $u(m)\le u(n)$。
+\end{lemma}
+\begin{proof}
+取一个达到 $u(m)$ 的 $m$ 点集 $P$。若当前已有有限点集 $Q$，要添加一个新点 $q$ 且不与旧点重合，只需在平面中避开有限集合 $Q$。于是可以反复添加点，得到恰有 $n$ 个点的集合 $P'\supseteq P$。所有 $P$ 中的单位距离点对仍在 $P'$ 中，故 $u(P')\ge u(P)=u(m)$。由 $u(n)$ 是所有 $n$ 点集的最大值，得 $u(n)\ge u(P')\ge u(m)$。
+\end{proof}
+
+\section{主定理：固定阈值下的上密度下界}
+\begin{theorem}\label{thm:main}
+设式 \eqref{eq:input} 成立。对任意固定常数 $C>C_0$，有
+\[
+\overline d(S_C)\ge 1-\left(\frac{C_0}{C}\right)^{1/\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+固定 $C>C_0$，并定义
+\[
+\lambda=\left(\frac{C}{C_0}\right)^{1/\alpha}>1.
+\]
+对每个满足式 \eqref{eq:input} 的 $m=m_j$，考虑所有整数
+\[
+m\le n\le \lfloor\lambda m\rfloor.
+\]
+因 $n\le\lambda m$ 且 $\alpha>0$，有
+\[
+\frac{n^\alpha}{C}
+\le \frac{(\lambda m)^\alpha}{C}
+=\frac{\lambda^\alpha m^\alpha}{C}
+=\frac{(C/C_0)m^\alpha}{C}
+=\frac{m^\alpha}{C_0}.
+\]
+再用输入下界与引理 \ref{lem:mono}，得到
+\[
+ u(n)\ge u(m)\ge\frac{m^\alpha}{C_0}\ge\frac{n^\alpha}{C}.
+\]
+因此整个整数区间
+\begin{equation}\label{eq:block}
+ [m,\lfloor\lambda m\rfloor]\cap\mathbb Z
+\end{equation}
+都包含在 $S_C$ 中。
+
+令 $N_j=\lfloor\lambda m_j\rfloor$。区间 \eqref{eq:block} 中的整数个数为 $N_j-m_j+1$。于是
+\[
+\frac{|S_C\cap\{1,\ldots,N_j\}|}{N_j}
+\ge \frac{N_j-m_j+1}{N_j}.
+\]
+由 $m_j\to\infty$ 及 $N_j/m_j\to\lambda$，右端满足
+\[
+\lim_{j\to\infty}\frac{N_j-m_j+1}{N_j}
+=1-\frac1\lambda.
+\]
+上密度是所有趋于无穷的截断 $N$ 上比例的上极限，故沿子序列 $N_j$ 的比例极限给出
+\[
+\overline d(S_C)\ge1-\frac1\lambda
+=1-\left(\frac{C_0}{C}\right)^{1/\alpha}.
+\]
+证毕。
+\end{proof}
+
+\section{一个直接推论与数值解释}
+\begin{corollary}
+令 $C_1=2^\alpha C_0$。则
+\[
+\overline d(S_{C_1})\ge\frac12.
+\]
+更一般地，对任意 $0<\delta<1$，存在一个固定常数 $C$，使得 $\overline d(S_C)\ge\delta$。
+\end{corollary}
+\begin{proof}
+取 $C=C_1$，则 $\lambda=2$，由定理得 $\overline d(S_{C_1})\ge1-1/2=1/2$。
+
+若给定 $0<\delta<1$，选取固定 $C$ 满足
+\[
+1-(C_0/C)^{1/\alpha}\ge\delta,
+\]
+例如 $C\ge C_0(1-\delta)^{-\alpha}$，再应用主定理即可。注意不同 $\delta$ 可对应不同的固定集合 $S_C$；这不是在同一个 $C$ 下同时断言所有密度下界。
+\end{proof}
+
+这是一种上密度结论，不应误读为：存在一个统一的固定 $C$ 使 $S_C$ 的自然密度等于 $1$。其含义是，对所选固定阈值 $C$，存在无穷多个截断尺度 $N_j$，使 $[1,N_j]$ 中的 $S_C$ 元素比例至少渐近达到所给下界。证明的关键只是每一个已知好尺度 $m_j$ 向右延展出乘法长度约为 $\lambda$ 的整段区间。
+
+\section{为何这没有解决自然密度问题}
+输入定理只保证存在无界序列 $m_j$，未给出相邻 $m_j$ 之间的间隔控制。主定理通过在每个 $m_j$ 后面覆盖区间 $[m_j,\lambda m_j]$，控制了某些截断处的比例，即 $\limsup$。但在两个已知尺度之间仍可能有很长的空档，因此该论证不能推出
+\[
+\liminf_{N\to\infty}\frac{|S_C\cap[1,N]|}{N}>0,
+\]
+也不能证明自然密度存在。
+
+因此本报告的严格结果是：
+\begin{itemize}[leftmargin=2em]
+\item 对给定的显式指数 $\alpha=1.014114$，固定常数阈值 $C>C_0$ 下，上密度有定量下界 $1-(C_0/C)^{1/\alpha}$；
+\item 特别地，某个固定 $C_1=2^\alpha C_0$ 给出上密度至少 $1/2$；
+\item 固定 $C$ 下自然密度是否存在、下密度是否正，仍未由此证明。
+\end{itemize}
+这只是由已发表定理推出的直接推论，不主张是新的最优结果，也不主张解决 Sawin 提出的完整密度问题。
+
+\section{独立核验要点}
+证明只使用三件事：
+\begin{enumerate}[leftmargin=2em]
+\item Sawin 定理给出固定 $C_0$ 及任意大的好尺度 $m_j$；
+\item $u(n)$ 单调不减；
+\item 整数区间 $[m_j,\lfloor\lambda m_j\rfloor]$ 的基数是 $\lfloor\lambda m_j\rfloor-m_j+1$。
+\end{enumerate}
+常数关系核验为 $\lambda^\alpha=C/C_0$，而非其倒数；故在区间内 $n^\alpha/C\le m_j^\alpha/C_0$。这正是定理方向成立的关键。若把点对由有序改为无序，常数 $C_0$ 乘以至多 $2$，指数与证明不变。
+
+\begin{thebibliography}{9}
+\bibitem{Sawin2026}
+W. Sawin, \emph{An explicit lower bound for the unit distance problem}, arXiv:2605.20579 (2026).\\
+\url{https://arxiv.org/abs/2605.20579}
+\bibitem{OpenAI2026}
+OpenAI, \emph{An OpenAI model has disproved a central conjecture in discrete geometry} (2026).\\
+\url{https://openai.com/index/model-disproves-discrete-geometry-conjecture/}
+\end{thebibliography}
+\end{document}
