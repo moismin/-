@@ -4,11 +4,11 @@ This repository collects research notes and proofs concerning the density of poi
 
 ## Main result in these notes
 
-Using Will Sawin's theorem that arbitrarily large sizes \\(m\\) admit planar point sets with at least \\(m^{1.014114}/C_0\\) unit distances, we prove that for every fixed \\(C>C_0\\),
-\\[
-\\overline d\\{n:u(n)\\ge n^{1.014114}/C\\}\\ge 1-(C_0/C)^{1/1.014114}.
-\\]
-In particular, for \\(C=2^{1.014114}C_0\\), the upper density is at least \\(1/2\\). This does not prove natural-density existence or positive lower density. It is a direct corollary of the published theorem, not a claim of a new optimal result.
+Using Will Sawin's theorem that arbitrarily large sizes \(m\) admit planar point sets with at least \(m^{1.014114}/C_0\) unit distances, we prove that for every fixed \(C>C_0\),
+\[
+\overline d\{n:u(n)\ge n^{1.014114}/C\}\ge 1-(C_0/C)^{1/1.014114}.
+\]
+In particular, for \(C=2^{1.014114}C_0\), the upper density is at least \(1/2\). This does not prove natural-density existence or positive lower density. It is a direct corollary of the published theorem, not a claim of a new optimal result.
 
 ## Files
 
